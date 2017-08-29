@@ -1,0 +1,85 @@
+java中在生成对象的过程中，会先初始化对象的成员变量，然后再执行构造器。也就是说类中的变量会在任何方法（包括构造函数）调用之前得到初始化。
+example：
+public class Test {
+    public static void main(String[] args)  {
+        new Meal();
+    }
+}
+ 
+ 
+class Meal {
+     
+    public Meal() {
+        System.out.println("meal");
+    }
+     
+    Bread bread = new Bread();
+}
+ 
+class Bread {
+     
+    public Bread() {
+        System.out.println("bread");
+    }
+}
+End example
+
+输出结果是：
+bread
+meal
+
+关于继承：
+在同一个包中的子类可以继承父类的成员变量和方法，但是只可以继承public和protected的，不能继承private。
+而在子类中如果定义了与父类同名的成员变量或者方法，就会隐藏父类的成员变量或者覆盖父类的方法。这时想要在子类中访问父类的同名变量或是方法就需要使用super关键字来进行引用。
+
+子类的构造方法像是在盖房子似的，必须要有父类的构造方法作为基础。在父类中有无参数的构造方法时，子类就默认继承，并可以直接构建属于自己的构造方法。但是当父类中没有无参数的构造方法，只有有参数的构造方法时，这时想要写出子类的构造方法必须要用super关键字对父类进行传参才可继续写自己的构造方法。如事例：
+
+class Shape {
+     
+    protected String name;
+     
+    public Shape(){
+        name = "shape";
+    }
+     
+    public Shape(String name) {
+        this.name = name;
+    }
+}
+ 
+class Circle extends Shape {
+     
+    private double radius;
+     
+    public Circle() {
+        radius = 0;
+    }
+     
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+     
+    public Circle(double radius,String name) {
+        this.radius = radius;
+        this.name = name;
+    }
+}
+　　这样的代码是没有问题的，如果把父类的无参构造器去掉，则下面的代码必然会出错。
+
+　　改成下面这样就行了：
+
+public Circle() {
+        super（“cicle”）;
+        radius = 0;
+    }
+...
+
+4.super
+
+　　super主要有两种用法：
+
+　　1）super.成员变量/super.成员方法;
+
+　　2）super(parameter1,parameter2....)
+
+　　第一种用法主要用来在子类中调用父类的同名成员变量或者方法；第二种主要用在子类的构造器中显示地调用父类的构造器，要注意的是，如果是用在子类构造器中，则必须是子类构造器的第一个语句。
