@@ -1,0 +1,126 @@
+Welcome to the JAVA_STUDY wiki!
+# JAVA_STUDY
+hello world!
+运算符
+a++先引用后自增
+++a先自增后引用
+example：
+          int a=1,b;
+          b=a++;
+          System.out.println(a);
+          System.out.println(b);
+结果：2
+      1
+example：
+          int a=1,b;
+          b=++a;
+          System.out.println(a);
+          System.out.println(b);
+ 结果：2
+      2
+      
+复合赋值运算：内含强转，右部看作一个整体
+
+强制类型转换：向高看齐
+不强转不一定不出问题，强转不一定出问题（损失数据）
+相同类型：高存储向低存储有事
+         低存储向高存储有事
+不同类型：高精度向低精度有事
+         低精度向高精度有事
+         
+ 比较运算和逻辑运算的运算结果都是布尔型的 
+ 
+ 逻辑运算符-短路问题
+ &&与运算符：前面条件不成立后面的就不看了
+ int a=2,b=3;
+ boolean bl=a>4&&++b<3;
+ System.out.println(b);
+ 此时b=3
+ &与运算符：前面条件不成立后面的仍然要看
+ int a=2,b=3;
+ boolean bl=a>4&++b<3;
+ System.out.println(b);
+ 此时b=4
+ ||或运算符：前面条件成立后面的就不看了
+ int a=2,b=3;
+ boolean bl=a<4||++b<3;
+ System.out.println(b);
+ 此时b=3
+ |或运算符：前面条件成立后面的仍然要看
+ int a=2,b=3;
+ boolean bl=a<4|++b<3;
+ System.out.println(b);
+ 此时b=4
+ 
+ 数组被当作对象：他有自己的属性length
+ 数组被声明 int[] array;（建议）或是int array[];
+ int[][] array;
+ 数组被分配空间：被分配空间后默认存储数值0
+ int[] array=new int[5];
+ int[][] array=new int[2][3];此时array.length=2(二维数组被看作是几个一维数组合并，此时length代表有几个一维数组合并,想要查第一维的length时用array[0].length)
+ 
+ 数组下标其实是指偏移量（与指针指向的偏移量（指针指向array[0]））
+ 
+ 不规则二维数组：被认为的两个一维数组长度不同是可以存在的
+ int[][] array=new int[2][];
+ ...
+ 
+ 输入密码直到正确用do while
+  //输入密码直到正确
+          int password=123456;int number=3;
+          int input;
+          do{
+               Scanner sc=new Scanner(System.in);
+               System.out.println("请输入密码：");
+               input=sc.nextInt();
+               number--;
+          }while(input!=password&number!=0);
+          if(number!=0)
+          System.out.println("登录成功");
+          else
+          System.out.println("错误次数太多，已经冻结您的账号😀");
+ 
+ 
+ Switch 在case中不能放置一个变量，即使前面已经给这个变量赋值了，除非用final使变量变为常量。
+在case中从上至下进行比较直到遇到相等的值。只要遇到相同的值往下就不比较了，直到遇到break跳出，否则往下执行（但不比较）。
+this的用法:
+1.使用this关键字引用成员变量
+2.使用this关键字在自身构造方法内部引用其它构造方法
+3.使用this关键字代表自身类的对象
+4.使用this关键字引用成员方法
+
+public Person(String name ,int age)
+{
+this.name =name;-------------------①
+this.age=age;
+}
+public Person(String name ,int age,double height)
+{
+this(name,age);------->必须在第一行-------------->③
+this.height=height;
+}
+
+super()：子类构造函数调用父类无参数的构造方法。
+在没有父类无参数构造方法时，必须自己写一个构造函数，在此构造函数中可以使用super(...)函数传参来使用父类中的有参数的构造函数。
+
+在子类中调用父类被覆盖的方法：
+return super.sum(n);
+
+若父类的方法不想被重写，则在对应方法前声明final。
+
+命名错误时右击refactor，之后rename。
+
+Person p1=new Person();//p1是一个引用，指向新建对象的一个指针
+Person p2=p1;//此时两个引用指向同一个对象
+
+父类对不同种子类进行引用的应用：
+Shape[] shapes=new Shapes[3];
+shapes[0]=new Rectangle(2,3);
+shapes[1]=new Rectangle(4,4);
+shapes[2]=new Triangle(2,6);
+
+double r=0;
+for(int i=0;i<shapes.length;i++){
+  r=r+shapes[i].area();
+}
+
