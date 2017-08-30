@@ -85,6 +85,7 @@ public Circle() {
 　　第一种用法主要用来在子类中调用父类的同名成员变量或者方法；第二种主要用在子类的构造器中显示地调用父类的构造器，要注意的是，如果是用在子类构造器中，则必须是子类构造器的第一个语句。
 
 面试题：
+question1:下面这段代码的输出结果是什么？
 public class Test {
     public static void main(String[] args)  {
         new Circle();
@@ -118,4 +119,51 @@ shape constructor
 circle draw constructor
 circle constructor
 答案总结：记住一点：父类的构造器调用以及初始化过程一定在子类的前面。
-
+question2:下面这段代码的输出结果是什么？
+public class Test {
+    public static void main(String[] args)  {
+        Shape shape = new Circle();
+        System.out.println(shape.name);
+        shape.printType();
+        shape.printName();
+    }
+}
+ 
+class Shape {
+    public String name = "shape";
+     
+    public Shape(){
+        System.out.println("shape constructor");
+    }
+     
+    public void printType() {
+        System.out.println("this is shape");
+    }
+     
+    public static void printName() {
+        System.out.println("shape");
+    }
+}
+ 
+class Circle extends Shape {
+    public String name = "circle";
+     
+    public Circle() {
+        System.out.println("circle constructor");
+    }
+     
+    public void printType() {
+        System.out.println("this is circle");
+    }
+     
+    public static void printName() {
+        System.out.println("circle");
+    }
+}
+输出结果：
+shape constructor
+circle constructor
+shape
+this is circle
+shape
+答案总结：
