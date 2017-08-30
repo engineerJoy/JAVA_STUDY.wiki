@@ -2,3 +2,4 @@
 
 byte以及short变量运算时默认把它们当作int型
 
+java中带小数点的数都默认是double型的
