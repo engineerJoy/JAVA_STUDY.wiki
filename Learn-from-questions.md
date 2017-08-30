@@ -1,0 +1,4 @@
+一个static方法只能在其中调用其他static方法以及static常量。
+
+byte以及short变量运算时默认把它们当作int型
+
