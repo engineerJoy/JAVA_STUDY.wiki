@@ -2,8 +2,10 @@
 
 byte以及short变量运算时默认把它们当作int型
 
-java中带小数点的数都默认是double型的
+java中带小数点的数都默认是double型的，科学计数法属于浮点型，默认也是double型的。
 
 switch中只能有int型和枚举型enum.而char可以转为int型。
 
 switch中变量的类型所能取到的范围必须能够包括case中的值所取的范围。
+
+被final修饰的变量可以被重写，而方法不能被重写。
