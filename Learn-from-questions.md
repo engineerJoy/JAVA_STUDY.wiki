@@ -9,3 +9,5 @@ switch中只能有int型和枚举型enum.而char可以转为int型。
 switch中变量的类型所能取到的范围必须能够包括case中的值所取的范围。
 
 被final修饰的变量可以被重写，而方法不能被重写。
+
+String型的是一个类，所以String型的对象就相当于是一个指针。
