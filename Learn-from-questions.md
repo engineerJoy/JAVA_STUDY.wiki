@@ -11,3 +11,15 @@ switch中变量的类型所能取到的范围必须能够包括case中的值所�
 被final修饰的变量可以被重写，而方法不能被重写。
 
 String型的是一个类，所以String型的对象就相当于是一个指针。
+
+indexOf()从0开始计数，返回的是该字符在字符串中的位置，如果找不着就返回-1。substring(beginindex,endindex)截取字符串，beginindex包括，endindex不包括。
+for example:
+给定一个JAVA程序的代码片断,如下：
+String s=" hello, world ";
+System.out.println(A);
+运行后,要输出字符串world ,A处应该填入（ A,C ）
+A. s.substring(s.indexOf("w"), s.length())
+B. s.substring(s.charAt("w"), s.length())
+C. s.substring(6 , 11)
+D. s.substring(7 , 12)
+
