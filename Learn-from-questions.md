@@ -12,7 +12,7 @@ switch中变量的类型所能取到的范围必须能够包括case中的值所�
 
 String型的是一个类，所以String型的对象就相当于是一个指针。
 
-indexOf()从0开始计数，返回的是该字符在字符串中的位置，如果找不着就返回-1。substring(beginindex,endindex)截取字符串，beginindex包括，endindex不包括。（开始字符在字符串的偏移量，这个子字符串的长度）
+indexOf()从0开始计数，返回的是该字符在字符串中的位置，如果找不着就返回-1。substring(beginindex,endindex)截取字符串，beginindex包括，endindex不包括。（开始字符在字符串的偏移量，需要截取的子字符串的长度）
 for example:
 给定一个JAVA程序的代码片断,如下：
 String s=" hello, world ";
